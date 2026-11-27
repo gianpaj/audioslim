@@ -12,3 +12,14 @@ gpui-kit = "0.11"
 lto = "thin"
 codegen-units = 1
 strip = true
+
+[dev-dependencies]
+gpui-kit = { version = "0.11", features = ["test-support"] }
+
+# Renders the real window offscreen and writes PNGs to target/screenshots.
+# Needs a macOS GPU session, so it only runs when asked for:
+#   cargo test --test screenshots
+[[test]]
+name = "screenshots"
+harness = false
+test = false
