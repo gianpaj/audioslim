@@ -80,6 +80,7 @@ fn main() {
             .unwrap();
     }
 
+    std::fs::remove_dir_all(inputs[0].parent().unwrap()).unwrap();
     println!("screenshots written to {}", out_dir.display());
 }
 
