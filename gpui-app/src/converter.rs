@@ -273,7 +273,7 @@ mod tests {
         std::fs::write(&existing, "fake-mp3").unwrap();
 
         assert_eq!(
-            find_overwrite_targets(&[input.clone()], OutputFormat::Mp3),
+            find_overwrite_targets(std::slice::from_ref(&input), OutputFormat::Mp3),
             [existing]
         );
         assert!(find_overwrite_targets(&[input], OutputFormat::Ogg).is_empty());

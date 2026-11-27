@@ -1,0 +1,68 @@
+{
+  "name": "AudioSlim",
+  "author": "AudioSlim",
+  "themes": [
+    {
+      "name": "AudioSlim Light",
+      "mode": "light",
+      "colors": {
+        "background": "#ffffff",
+        "foreground": "#1d1d1f",
+        "border": "#d2d2d7",
+        "input.border": "#d2d2d7",
+        "ring": "#0071e3",
+        "primary.background": "#0071e3",
+        "primary.hover.background": "#0077ed",
+        "primary.active.background": "#0068d1",
+        "primary.foreground": "#ffffff",
+        "secondary.background": "#f5f5f7",
+        "secondary.hover.background": "#e8e8ed",
+        "secondary.active.background": "#d2d2d7",
+        "secondary.foreground": "#1d1d1f",
+        "muted.background": "#e8e8ed",
+        "muted.foreground": "#6e6e73",
+        "accent.background": "#e8e8ed",
+        "accent.foreground": "#1d1d1f",
+        "popover.background": "#ffffff",
+        "popover.foreground": "#1d1d1f",
+        "list.background": "#ffffff",
+        "list.hover.background": "#f5f5f7",
+        "slider.bar.background": "#0071e3",
+        "slider.thumb.background": "#ffffff",
+        "success.background": "#34c759",
+        "danger.background": "#ff3b30"
+      }
+    },
+    {
+      "name": "AudioSlim Dark",
+      "mode": "dark",
+      "colors": {
+        "background": "#1c1c1e",
+        "foreground": "#f5f5f7",
+        "border": "#48484a",
+        "input.border": "#48484a",
+        "ring": "#0a84ff",
+        "primary.background": "#0a84ff",
+        "primary.hover.background": "#409cff",
+        "primary.active.background": "#0a74e0",
+        "primary.foreground": "#ffffff",
+        "secondary.background": "#2c2c2e",
+        "secondary.hover.background": "#3a3a3c",
+        "secondary.active.background": "#48484a",
+        "secondary.foreground": "#f5f5f7",
+        "muted.background": "#3a3a3c",
+        "muted.foreground": "#a1a1a6",
+        "accent.background": "#3a3a3c",
+        "accent.foreground": "#f5f5f7",
+        "popover.background": "#2c2c2e",
+        "popover.foreground": "#f5f5f7",
+        "list.background": "#2c2c2e",
+        "list.hover.background": "#3a3a3c",
+        "slider.bar.background": "#0a84ff",
+        "slider.thumb.background": "#ffffff",
+        "success.background": "#30d158",
+        "danger.background": "#ff453a"
+      }
+    }
+  ]
+}
