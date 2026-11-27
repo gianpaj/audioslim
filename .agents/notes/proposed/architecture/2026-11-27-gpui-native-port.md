@@ -68,6 +68,31 @@ Electrobun build.
 - There is no `openOutputPath` equivalent. The Electrobun RPC existed, but no
   UI called it.
 
+### Size and memory against Electrobun
+
+Measured on 2026-11-27 on an Apple Silicon Mac. The Electrobun column is the
+installed 0.2.0 release (`/Applications/audioslim.app`). The GPUI column is
+`scripts/bundle-macos.sh` output. Memory is read six seconds after launch with
+an empty file list.
+
+| | Electrobun 0.2.0 | GPUI |
+| --- | --- | --- |
+| `.app` on disk | 70 MB | 17 MB |
+| `.app` zipped | 24.4 MB | 7.1 MB |
+| DMG | 17.8 MB (release asset) | 7.3 MB (`hdiutil` ULFO) |
+| Largest file | `bun` runtime, 57.5 MB | `audioslim`, 16.4 MB |
+| Processes | 5: launcher, bun, 3 WebKit | 1 |
+| Memory footprint | 153 MB | 54 MB |
+| Resident memory | 219 MB | 115 MB |
+| Declared macOS floor | 13.0 (`bun`) | 11.0 (Rust default) |
+| Source lines | 1,731 | 1,589 |
+| Locked dependencies | about 230 npm packages | 853 crates |
+
+Both bundles carry a 0.4 MB Homebrew ffmpeg that loads Homebrew's dylibs. The
+GPUI cost moves to the developer: `target/` reaches 9.7 GB, and a release
+rebuild after an app change takes 31 seconds (thin LTO, one codegen unit).
+The 11.0 floor is what the binary declares. Nobody has run it on macOS 11.
+
 ## Alternatives considered
 
 - **gpui-component directly instead of gpui-kit.** Same components, but the
