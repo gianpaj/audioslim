@@ -16,6 +16,7 @@ This folder contains the Electrobun port of AudioSlim.
 - `tests/e2e/` Bun e2e/integration tests
 - `scripts/prepare-ffmpeg.ts` prebuild ffmpeg bundling script
 - `vendors/ffmpeg/macos-arm64/ffmpeg` vendored ffmpeg binary for packaging
+- `gpui-app/` native Rust port on GPUI and GPUI Kit (see below)
 
 ## Core Commands
 
@@ -46,6 +47,25 @@ This folder contains the Electrobun port of AudioSlim.
 
 - Run `bun run test:e2e` after conversion or RPC changes.
 - Run `bun run build` after build/config/runtime changes.
+
+## GPUI port (`gpui-app/`)
+
+Run these from `gpui-app/`. It needs Rust 1.100+ and Xcode.
+
+- Run: `cargo run`
+- Tests: `cargo test`
+- Offscreen screenshots and UI conversion check: `cargo test --test screenshots`
+- App bundle with ffmpeg: `./scripts/bundle-macos.sh`
+
+Rules:
+
+1. Depend on `gpui-kit` only. It pins the matching `gpui-pre`; do not add
+   `gpui` or `gpui-component` directly.
+2. Keep ffmpeg work blocking in `converter.rs` and run it on the background
+   executor from `app.rs`.
+3. Change colors in `src/theme.json`, not in view code.
+4. Run `cargo test --test screenshots` after UI changes and look at the PNGs in
+   `target/screenshots/`.
 
 ## Do Not
 
