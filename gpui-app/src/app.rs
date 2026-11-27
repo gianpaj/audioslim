@@ -583,6 +583,7 @@ impl AudioSlim {
                         .ghost()
                         .xsmall()
                         .icon(IconName::Close)
+                        .accessibility_label(format!("Remove {}", file.name))
                         .on_click(cx.listener(move |this, _, _, cx| {
                             this.files.remove(ix);
                             cx.notify();
@@ -639,18 +640,27 @@ impl AudioSlim {
             .when(format.supports_bitrate(), |this| {
                 this.child(field(
                     "Bitrate",
-                    Select::new(&self.bitrate).small().into_any_element(),
+                    Select::new(&self.bitrate)
+                        .small()
+                        .accessibility_label("Bitrate")
+                        .into_any_element(),
                     cx,
                 ))
             })
             .child(field(
                 "Sample Rate",
-                Select::new(&self.sample_rate).small().into_any_element(),
+                Select::new(&self.sample_rate)
+                    .small()
+                    .accessibility_label("Sample Rate")
+                    .into_any_element(),
                 cx,
             ))
             .child(field(
                 "Channels",
-                Select::new(&self.channels).small().into_any_element(),
+                Select::new(&self.channels)
+                    .small()
+                    .accessibility_label("Channels")
+                    .into_any_element(),
                 cx,
             ))
             .when_some(format.quality(), |this, quality| {
@@ -659,7 +669,11 @@ impl AudioSlim {
                     quality.label,
                     h_flex()
                         .gap_3()
-                        .child(div().flex_1().child(Slider::new(&self.quality)))
+                        .child(
+                            div().flex_1().child(
+                                Slider::new(&self.quality).accessibility_label(quality.label),
+                            ),
+                        )
                         .child(
                             div()
                                 .w_6()
