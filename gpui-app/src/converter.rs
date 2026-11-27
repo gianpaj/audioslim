@@ -251,6 +251,14 @@ mod tests {
     }
 
     #[test]
+    fn bundled_ffmpeg_wins_over_system_installs() {
+        let candidates = ffmpeg_candidates();
+        let position = |suffix: &str| candidates.iter().position(|p| p.ends_with(suffix));
+        let bundled = position("Resources/bin/ffmpeg").unwrap();
+        assert!(bundled < position("/opt/homebrew/bin/ffmpeg").unwrap());
+    }
+
+    #[test]
     fn output_path_sits_next_to_input() {
         assert_eq!(
             build_output_path(Path::new("/music/a.wav"), OutputFormat::Mp3),
