@@ -104,6 +104,20 @@ The 11.0 floor is what the binary declares. Nobody has run it on macOS 11.
 - **Smaller kits listed in awesome-gpui** (gpuicn, guise, Ely GPUI Components,
   adabraka-ui). They are younger and less used. None is backed by a shipped
   commercial app the way GPUI Kit is by Longbridge Pro.
+- **Upgrading Electrobun instead of porting.** The shipped app uses
+  Electrobun 1.15.1 with Bun 1.3.9. Electrobun 2.0.7, the latest stable on
+  2026-11-27, ships Bun 1.4.4.
+  - Size: Bun's darwin-arm64 executable grows from 60.3 MB to 88.7 MB, so
+    the app would gain about 28 MB.
+  - macOS floor: Electrobun 2.0.5 raises the minimum to macOS 14.
+  - Migration: 2.0 replaces the CLI with Hutch and changes the config.
+  - Memory: Bun 1.4 claims up to 35% less memory. That shrinks only the
+    96 MB Bun process, not the 57 MB of WebKit processes.
+
+  Electrobun 1.16.0 fixes an RPC listener leak and adds API-key
+  notarization, so 1.18.1 is the cheapest Electrobun upgrade if that app
+  stays. Electrobun 2's Rust main process drops Bun but keeps the webview,
+  and needs a Rust rewrite of the back end anyway.
 - **Freya** (the `port/freya` branch). A different Rust GUI stack. This note
   does not choose between the two ports.
 - **In-window `Dialog` for overwrite confirmation.** A styled modal costs an
@@ -136,9 +150,20 @@ The 11.0 floor is what the binary declares. Nobody has run it on macOS 11.
   Rust 1.94 rejects as unstable. The port builds on Rust 1.100.
 - **Pre-release GPUI.** `gpui-pre` is a snapshot of Zed's in-repo crate, and
   GPUI Kit pins it exactly (`=0.3.14`). Upgrades move with GPUI Kit releases.
-- **Bundled ffmpeg is the Homebrew binary.** It links 33 Homebrew dylibs, so
-  the packaged app runs only where those exist. The Electrobun build copies
-  the same binary and has the same limit.
+- **Bundled ffmpeg still needs Homebrew.** `bundle-macos.sh` copies
+  Homebrew's ffmpeg to `Contents/Resources/bin/ffmpeg`. It is a separate
+  program that the app runs as a child process, not part of the `audioslim`
+  binary. The copy is 452 KB because the audio code lives in 32 Homebrew
+  dylibs under `/opt/homebrew`, linked directly, and the bundle carries none
+  of them. On a Mac without Homebrew's ffmpeg, the bundled copy fails to
+  start. The Electrobun build bundles a 0.4 MB Homebrew ffmpeg with the same
+  limit. Two fixes would make the app run on any Mac:
+  1. Bundle a statically linked ffmpeg, one larger file with no outside
+     libraries.
+  2. Copy the dylibs into the bundle and rewrite ffmpeg's load paths to them.
+
+  Either makes the app noticeably larger than 17 MB. Nobody has measured by
+  how much.
 - **No DMG or notarization.** The script stops at an ad-hoc signed `.app`. The
   Homebrew cask expects a release DMG, which this branch does not produce.
 - **Select and slider interactions are not covered by tests.** The screenshot
